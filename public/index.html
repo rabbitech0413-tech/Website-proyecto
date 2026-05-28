@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlashEspañol 🇪🇸</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== ENCABEZADO (siempre visible) ===== -->
+  <header>
+    <h1>🇪🇸 FlashEspañol</h1>
+    <p class="subtitulo">¡Aprende español con tarjetas didácticas!</p>
+  </header>
+
+  <!-- ===== PANTALLA 1: SELECCIÓN DE CATEGORÍAS ===== -->
+  <div id="pantalla-categorias">
+    <h2 class="titulo-seleccion">¿Qué quieres aprender hoy?</h2>
+    <p class="subtitulo-seleccion">Elige una o varias categorías</p>
+
+    <div class="grid-categorias">
+
+      <div class="categoria-card" data-categoria="colores">
+        <span class="categoria-emoji">🎨</span>
+        <span class="categoria-nombre">Colores</span>
+        <span class="categoria-cantidad">15 palabras</span>
+        <div class="check-icon">✓</div>
+      </div>
+
+      <div class="categoria-card" data-categoria="animales">
+        <span class="categoria-emoji">🐾</span>
+        <span class="categoria-nombre">Animales</span>
+        <span class="categoria-cantidad">15 palabras</span>
+        <div class="check-icon">✓</div>
+      </div>
+
+      <div class="categoria-card" data-categoria="comida">
+        <span class="categoria-emoji">🍕</span>
+        <span class="categoria-nombre">Comida</span>
+        <span class="categoria-cantidad">15 palabras</span>
+        <div class="check-icon">✓</div>
+      </div>
+
+      <div class="categoria-card" data-categoria="ropa">
+        <span class="categoria-emoji">👔</span>
+        <span class="categoria-nombre">Ropa</span>
+        <span class="categoria-cantidad">15 palabras</span>
+        <div class="check-icon">✓</div>
+      </div>
+
+    </div>
+
+    <div class="acciones-seleccion">
+      <button class="btn-todas" id="btn-todas">Seleccionar todas</button>
+      <button class="btn-jugar" id="btn-jugar" disabled>¡Jugar!</button>
+    </div>
+    <p class="aviso-seleccion" id="aviso-seleccion"></p>
+  </div>
+
+  <!-- ===== PANTALLA 2: JUEGO ===== -->
+  <div id="pantalla-juego" style="display:none;">
+
+    <!-- Barra superior: categorías activas + botón volver -->
+    <div class="barra-juego">
+      <button class="btn-volver" id="btn-volver">← Categorías</button>
+      <div class="badges-activos" id="badges-activos"></div>
+    </div>
+
+    <!-- Contadores de progreso -->
+    <div class="contadores">
+      <div class="contador correcto">
+        <span class="icono">✓</span>
+        <span id="contador-correcto">0</span>
+        <span class="etiqueta">Correctas</span>
+      </div>
+      <div class="contador progreso">
+        <span id="contador-actual">1</span>/<span id="contador-total">0</span>
+        <span class="etiqueta">Tarjetas</span>
+      </div>
+      <div class="contador incorrecto">
+        <span class="icono">✗</span>
+        <span id="contador-incorrecto">0</span>
+        <span class="etiqueta">Incorrectas</span>
+      </div>
+    </div>
+
+    <!-- Tarjeta didáctica -->
+    <div class="escena">
+      <div class="tarjeta" id="tarjeta">
+        <div class="tarjeta-frente">
+          <span class="badge-categoria" id="badge-frente"></span>
+          <p class="instruccion">¿Cómo se dice en inglés?</p>
+          <h2 id="palabra-espanol">Hola</h2>
+          <p class="pista">Haz clic para voltear</p>
+        </div>
+        <div class="tarjeta-atras">
+          <span class="badge-categoria badge-atras" id="badge-atras"></span>
+          <p class="instruccion">La respuesta es:</p>
+          <h2 id="palabra-ingles">Hello</h2>
+          <p class="pista">¿Lo sabías?</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botones de respuesta -->
+    <div class="botones" id="botones" style="display:none;">
+      <button class="btn-incorrecto" id="btn-no">✗ No lo sabía</button>
+      <button class="btn-correcto"   id="btn-si">✓ Lo sabía</button>
+    </div>
+
+  </div>
+
+  <!-- ===== PANTALLA 3: RESULTADOS ===== -->
+  <div class="resultados" id="resultados" style="display:none;">
+    <div class="resultados-caja">
+      <h2>🎉 ¡Sesión terminada!</h2>
+      <div class="resultado-numeros">
+        <div class="resultado-item verde">
+          <span class="resultado-numero" id="resultado-correcto">0</span>
+          <span class="resultado-label">Correctas</span>
+        </div>
+        <div class="resultado-item rojo">
+          <span class="resultado-numero" id="resultado-incorrecto">0</span>
+          <span class="resultado-label">Incorrectas</span>
+        </div>
+      </div>
+      <p class="resultado-mensaje" id="resultado-mensaje"></p>
+      <div class="resultado-botones">
+        <button class="btn-reiniciar"  id="btn-reiniciar">🔄 Repetir</button>
+        <button class="btn-categorias" id="btn-a-categorias">📚 Cambiar categorías</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
